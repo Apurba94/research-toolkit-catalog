@@ -145,8 +145,12 @@ def to_latex(projects, caption="Overview of the toolkit", label="tab:toolkit"):
            "\\caption{%s}\\label{%s}\\\\" % (_tex(caption), label), "\\toprule",
            "\\# & Tool & Purpose & LOC & Tests \\\\", "\\midrule", "\\endfirsthead",
            "\\toprule \\# & Tool & Purpose & LOC & Tests \\\\ \\midrule", "\\endhead"]
+    ordered = _order(projects)
+    cat_rank = {}
+    for p in ordered:
+        cat_rank.setdefault(p["category"], len(cat_rank))     # categories in order of first appearance
     current = None
-    for p in sorted(_order(projects), key=lambda p: (p["category"] != current and False, 0)):
+    for p in sorted(ordered, key=lambda p: cat_rank[p["category"]]):
         if p["category"] != current:
             current = p["category"]
             out.append("\\multicolumn{5}{@{}l}{\\textit{%s}} \\\\" % _tex(current))
