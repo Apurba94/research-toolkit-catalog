@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-toolkit-catalog"
+version = "0.1.0"
+description = "Index, test and catalog all toolkit projects; export the comparison table for the conference paper."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "JANIN A APURBA", email = "japurba97@gmail.com"}]
+keywords = ["research", "automation", "reproducibility", "academic"]
+dependencies = []
+
+[project.scripts]
+research-toolkit-catalog = "research_toolkit_catalog.cli:main"
+
+[tool.setuptools]
+packages = ["research_toolkit_catalog"]
